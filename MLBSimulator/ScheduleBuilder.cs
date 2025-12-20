@@ -1,12 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.Design;
-using System.ComponentModel.Design.Serialization;
-using System.Linq;
-using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿
 namespace MLBSimulator
 {
     // This class will include the necessary tools to build the schedule of an MLB season.
@@ -24,7 +16,7 @@ namespace MLBSimulator
             {
                 string line = sr.ReadLine();
                 string[] components = line.Split(',');
-                TeamArray[count++] = new Team(components[0], components[1], components[3], components[2], Convert.ToInt32(components[4]), components[5], components[6]);
+                TeamArray[count++] = new Team(components[0], components[1], components[3], components[2], Convert.ToInt32(components[4]), components[5], Convert.ToInt32(components[6]));
             }
             for (int i = 0; i < 29; i++) // 29 because once the 29th team's array is completed, all arrays will be zeroed out
             {
@@ -182,10 +174,10 @@ namespace MLBSimulator
             }
             return secondDivisionStop;
         }
-        public (string[,], int) BuildSchedule()
+        public (Game[,], int) BuildSchedule()
         {
             int teamArrayLength = TeamArray.Length;
-            string[,] schedule = new string[teamArrayLength, 210];
+            Game[,] schedule = new Game[teamArrayLength, 210];
             bool[] temporaryTeamArray = new bool[teamArrayLength];
             int day = 0;
             int opposingTeam; int seriesLength; int whenToSchedule;
@@ -203,10 +195,11 @@ namespace MLBSimulator
                         {
                             break;
                         }
-                        for(int k = whenToSchedule; k < seriesLength + whenToSchedule; k++)
+                        (Team awayTeam, Team homeTeam) = DetermineHomeTeam(schedule, TeamArray[currentTeam], TeamArray[opposingTeam], seriesLength);
+                        for (int k = whenToSchedule; k < seriesLength + whenToSchedule; k++)
                         {
-                            schedule[currentTeam, k] = TeamArray[opposingTeam].Abbreviation;
-                            schedule[opposingTeam, k] = TeamArray[currentTeam].Abbreviation;
+                            schedule[currentTeam, k] = new Game(awayTeam, homeTeam);
+                            schedule[opposingTeam, k] = new Game(awayTeam, homeTeam);
                         }
                         TeamArray[currentTeam].GamesRemaining[opposingTeam] -= seriesLength;
                         TeamArray[opposingTeam].GamesRemaining[currentTeam] -= seriesLength;
@@ -236,13 +229,12 @@ namespace MLBSimulator
             return true;
         }
 
-        public (int, int, int) FindSeries(Team searchingTeam, bool[] tempTeamArray, int teamNumber, int day, string[,] schedule)
+        public (int, int, int) FindSeries(Team searchingTeam, bool[] tempTeamArray, int teamNumber, int day, Game[,] schedule)
         {
             int gamesLeft = searchingTeam.GamesRemaining.Sum();
             Random rand = new Random();
             int randomGame = rand.Next(1, gamesLeft + 1);
             int gameSum = 0;
-            int seriesLength = 0;
             for(int i = 0; i < searchingTeam.GamesRemaining.Length; i++)
             {
                 gameSum += searchingTeam.GamesRemaining[i];
@@ -278,7 +270,7 @@ namespace MLBSimulator
             return (-1, -1, day);
         }
 
-        public bool[] FindTempArray(string[,] schedule, int day)
+        public bool[] FindTempArray(Game[,] schedule, int day)
         {
             bool[] temporaryTeamArray = new bool[30];
             for (int teams = 0; teams < temporaryTeamArray.Length; teams++)
@@ -326,6 +318,110 @@ namespace MLBSimulator
                 int randomNumber = rand.Next(1, gamesRemaining / 3 + 1);
                 return randomNumber == 1 ? 4 : 3;
             }
+        }
+
+        public (Team, Team) DetermineHomeTeam(Game[,] schedule, Team firstTeam, Team secondTeam, int seriesLength)
+        {
+            Random rand = new Random();
+            if(firstTeam.Division == secondTeam.Division)
+            {
+                if(seriesLength == 3)
+                {
+                    (int firstTeamHomeGames, int secondTeamHomeGames) = DetermineHomeGamesLeft(schedule, firstTeam, secondTeam);
+                    if (firstTeamHomeGames > secondTeamHomeGames)
+                    {
+                        return (firstTeam, secondTeam);
+                    }
+                    else if(firstTeamHomeGames < secondTeamHomeGames)
+                    {
+                        return (secondTeam, firstTeam);
+                    }
+                    if(rand.Next(0, 2) == 0)
+                    {
+                        return (firstTeam, secondTeam);
+                    }
+                    return (secondTeam, firstTeam);
+                }
+
+                if(firstTeam.HomeFourGameDivisionSeries == 0 || secondTeam.AwayFourGameDivisionSeries == 0) // need to add logic for same league four game series
+                {
+                    firstTeam.AwayFourGameDivisionSeries--;
+                    secondTeam.HomeFourGameDivisionSeries--;
+                    firstTeam.DivisionMatesPlayed.Add(secondTeam.TeamCode);
+                    secondTeam.DivisionMatesPlayed.Add(firstTeam.TeamCode);
+                    return (firstTeam, secondTeam);
+                }
+                if(secondTeam.HomeFourGameDivisionSeries == 0 || firstTeam.AwayFourGameDivisionSeries == 0)
+                {
+                    secondTeam.AwayFourGameDivisionSeries--;
+                    firstTeam.HomeFourGameDivisionSeries--;
+                    firstTeam.DivisionMatesPlayed.Add(secondTeam.TeamCode);
+                    secondTeam.DivisionMatesPlayed.Add(firstTeam.TeamCode);
+                    return (secondTeam, firstTeam);
+                }
+                int forcedFirstTeamGame = IsADivisionRoadOrHomeGameForced(firstTeam);
+                int forcedSecondTeamGame = IsADivisionRoadOrHomeGameForced(secondTeam);
+                if (forcedFirstTeamGame == 0 || forcedSecondTeamGame == 1 || rand.Next(0, 2) == 0 && forcedFirstTeamGame != 1 && forcedSecondTeamGame != 0)
+                {
+                    firstTeam.AwayFourGameDivisionSeries--;
+                    secondTeam.HomeFourGameDivisionSeries--;
+                    firstTeam.DivisionMatesPlayed.Add(secondTeam.TeamCode);
+                    secondTeam.DivisionMatesPlayed.Add(firstTeam.TeamCode);
+                    return (firstTeam, secondTeam);
+                }
+                secondTeam.AwayFourGameDivisionSeries--;
+                firstTeam.HomeFourGameDivisionSeries--;
+                firstTeam.DivisionMatesPlayed.Add(secondTeam.TeamCode);
+                secondTeam.DivisionMatesPlayed.Add(firstTeam.TeamCode);
+                return (secondTeam, firstTeam);
+
+            }
+            return (firstTeam, secondTeam);
+        }
+
+        private (int, int) DetermineHomeGamesLeft(Game[,] schedule, Team firstTeam, Team secondTeam)
+        {
+            int firstTeamHomeGames = 0;
+            int secondTeamHomeGames = 0;
+            for(int i = 0; i < 210; i++) 
+            {
+                if (schedule[firstTeam.TeamCode, i] != null && schedule[firstTeam.TeamCode, i].VistingTeam == firstTeam && schedule[firstTeam.TeamCode, i].HomeTeam == secondTeam)
+                {
+                    firstTeamHomeGames++;
+                }
+                else if (schedule[firstTeam.TeamCode, i] != null && schedule[firstTeam.TeamCode, i].HomeTeam == firstTeam && schedule[firstTeam.TeamCode, i].VistingTeam == secondTeam)
+                {
+                    secondTeamHomeGames++;
+                }
+            }
+
+            return (firstTeamHomeGames, secondTeamHomeGames);
+        }
+
+        private int IsADivisionRoadOrHomeGameForced(Team team)
+        {
+            List<Team> TeamDivisionMates = new List<Team>();
+            for(int i = 0; i < 30; i++)
+            {
+                if (TeamArray[i].Division == team.Division)
+                {
+                    if (i == team.TeamCode) continue;
+                    TeamDivisionMates.Add(TeamArray[i]);
+                    if (TeamDivisionMates.Count == 4) break;
+                }
+            }
+            for(int i = 0; i < TeamDivisionMates.Count; i++)
+            {
+                if (!team.DivisionMatesPlayed.Contains(TeamDivisionMates[i].TeamCode) && TeamDivisionMates[i].HomeFourGameDivisionSeries == 0 && team.HomeFourGameDivisionSeries == 1)
+                {
+                    return 0;
+                }
+                if (!team.DivisionMatesPlayed.Contains(TeamDivisionMates[i].TeamCode) && TeamDivisionMates[i].AwayFourGameDivisionSeries == 0 && team.AwayFourGameDivisionSeries == 1)
+                {
+                    return 1;
+                }
+            }
+            return 2;
         }
     }
 }

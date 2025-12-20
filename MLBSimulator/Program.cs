@@ -20,7 +20,7 @@ static Team[] populateTeams(string fileName, int numOfTeams)
     {
         string line = sr.ReadLine();
         string[] components = line.Split(',');
-        MLBTeams[count++] = new Team(components[0], components[1], components[3], components[2], Convert.ToInt32(components[4]), components[5], components[6]);
+        MLBTeams[count++] = new Team(components[0], components[1], components[3], components[2], Convert.ToInt32(components[4]), components[5], Convert.ToInt32(components[6]));
     }
     return MLBTeams;
 }
@@ -44,7 +44,7 @@ for(int z = 0; z < 500; z++)
 Console.WriteLine(errors);
 int sum = 0;
 int day; 
-string[,] schedule;
+Game[,] schedule;
 int longestSchedule = 0;
 for(int zz = 0; zz < 5000; zz++)
 {
