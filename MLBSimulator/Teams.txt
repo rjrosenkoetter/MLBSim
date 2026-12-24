@@ -1,30 +1,30 @@
 New York,Yankees,NYY,ALEast,1540,NYM,00
-Boston,Red Sox,BOS,ALEast,1530,ATL,01
-Toronto,Blue Jays,TOR,ALEast,1535,PHI,02
-Tampa Bay,Rays,TBR,ALEast,1500,MIA,03
+Boston,Red Sox,BOS,ALEast,1525,ATL,01
+Toronto,Blue Jays,TOR,ALEast,1500,PHI,02
+Tampa Bay,Rays,TBR,ALEast,1550,MIA,03
 Baltimore,Orioles,BAL,ALEast,1490,WAS,04
-Minnesota,Twins,MIN,ALCentral,1475,MIL,05
-Detroit,Tigers,DET,ALCentral,1550,PIT,06
-Chicago,White Sox,CWS,ALCentral,1440,CHC,07
-Cleveland,Guardians,CLE,ALCentral,1505,CIN,08
-Kansas City,Royals,KCR,ALCentral,1505,STL,09
-Texas,Rangers,TEX,ALWest,1515,ARI,10
-Houston,Astros,HOU,ALWest,1535,COL,11
-Seattle,Mariners,SEA,ALWest,1525,SDP,12
-Los Angeles,Angels,LAA,ALWest,1470,LAD,13
+Minnesota,Twins,MIN,ALCentral,1485,MIL,05
+Detroit,Tigers,DET,ALCentral,1490,PIT,06
+Chicago,White Sox,CWS,ALCentral,1510,CHC,07
+Cleveland,Guardians,CLE,ALCentral,1520,CIN,08
+Kansas City,Royals,KCR,ALCentral,1475,STL,09
+Texas,Rangers,TEX,ALWest,1500,ARI,10
+Houston,Astros,HOU,ALWest,1510,COL,11
+Seattle,Mariners,SEA,ALWest,1500,SDP,12
+Los Angeles,Angels,LAA,ALWest,1450,LAD,13
 Sacramento,Athletics,ATH,ALWest,1450,SFG,14
-Atlanta,Braves,ATL,NLEast,1500,BOS,15
-Philadelphia,Phillies,PHI,NLEast,1545,TOR,16
-New York,Mets,NYM,NLEast,1535,NYY,17
-Miami,Marlins,MIA,NLEast,1480,TBR,18
-Washington,Nationals,WAS,NLEast,1450,BAL,19
-Milwaukee,Brewers,MIL,NLCentral,1555,MIN,20
-Chicago,Cubs,CHC,NLCentral,1540,CWS,21
-Cincinnati,Reds,CIN,NLCentral,1505,CLE,22
-Pittsburgh,Pirates,PIT,NLCentral,1460,DET,23
+Atlanta,Braves,ATL,NLEast,1535,BOS,15
+Philadelphia,Phillies,PHI,NLEast,1535,TOR,16
+New York,Mets,NYM,NLEast,1500,NYY,17
+Miami,Marlins,MIA,NLEast,1490,TBR,18
+Washington,Nationals,WAS,NLEast,1475,BAL,19
+Milwaukee,Brewers,MIL,NLCentral,1575,MIN,20
+Chicago,Cubs,CHC,NLCentral,1535,CWS,21
+Cincinnati,Reds,CIN,NLCentral,1485,CLE,22
+Pittsburgh,Pirates,PIT,NLCentral,1490,DET,23
 St. Louis,Cardinals,STL,NLCentral,1485,KCR,24
-Los Angeles,Dodgers,LAD,NLWest,1565,LAA,25
-Arizona,Diamondbacks,ARI,NLWest,1500,TEX,26
+Los Angeles,Dodgers,LAD,NLWest,1570,LAA,25
+Arizona,Diamondbacks,ARI,NLWest,1525,TEX,26
 San Diego,Padres,SDP,NLWest,1540,SEA,27
-San Francisco,Giants,SFG,NLWest,1490,OAK,28
-Colorado,Rockies,COL,NLWest,1430,HOU,29
+San Francisco,Giants,SFG,NLWest,1470,OAK,28
+Colorado,Rockies,COL,NLWest,1440,HOU,29

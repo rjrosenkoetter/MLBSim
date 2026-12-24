@@ -1,8 +1,8 @@
 ﻿using MLBSimulator;
 using System.Linq.Expressions;
 
-string version = "0.6.3";
-DateTime lastUpdated = new DateTime();
+string version = "0.6.4";
+DateTime lastUpdated = new DateTime(2026, 12, 24);
 
 static void printVer(string ver, DateTime lastUpdate)
 {
